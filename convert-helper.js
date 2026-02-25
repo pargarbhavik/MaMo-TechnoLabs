@@ -51,7 +51,7 @@ console.log('     // Paste converted Pug here');
 console.log('\n5. Update all links:');
 console.log('   - Remove .html extensions');
 console.log('   - Add leading / to asset paths');
-console.log('\n6. Test the page at: http://localhost:3001/' + htmlFile.replace('.html', ''));
+console.log('\n6. Test the page at: http://localhost:5000/' + htmlFile.replace('.html', ''));
 console.log('\n===================\n');
 
 // Find and list all links in the file

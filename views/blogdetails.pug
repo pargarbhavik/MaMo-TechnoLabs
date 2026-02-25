@@ -9,18 +9,18 @@ block content
       "@type": "BlogPosting",
       "headline": "#{blog.title}",
       "description": "#{blog.metaDescription || ''}",
-      "image": "#{blog.bannerImage ? (blog.bannerImage.startsWith('http') ? blog.bannerImage : 'http://localhost:3001' + blog.bannerImage) : ''}",
+      "image": "#{blog.bannerImage ? (blog.bannerImage.startsWith('http') ? blog.bannerImage : 'http://localhost:5000' + blog.bannerImage) : ''}",
       "author": {
         "@type": "Organization",
         "name": "#{blog.author || 'MaMo TechnoLabs'}",
-        "url": "http://localhost:3001"
+        "url": "http://localhost:5000"
       },
       "publisher": {
         "@type": "Organization",
         "name": "#{blog.publisher ? blog.publisher.name : 'MaMo TechnoLabs'}",
         "logo": {
           "@type": "ImageObject",
-          "url": "http://localhost:3001#{blog.publisher && blog.publisher.logo ? blog.publisher.logo : '/images/logo.webp'}"
+          "url": "http://localhost:5000#{blog.publisher && blog.publisher.logo ? blog.publisher.logo : '/images/logo.webp'}"
         }
       },
       "datePublished": "#{blog.createdAt.toISOString()}",

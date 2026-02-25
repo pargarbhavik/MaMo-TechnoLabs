@@ -1,12 +1,19 @@
+// Load environment variables first
+require('dotenv').config();
+
 const Blog = require('./models/Blog');
 const express = require('express');
 const path = require('path');
 const mongoose = require('mongoose');
 const session = require('express-session');
+const crypto = require('crypto');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 5000;
 const multer = require('multer');
+
+// Simple in-memory session store for serverless
+const activeSessions = new Map();
 
 // View engine setup
 app.set('view engine', 'pug');
@@ -17,14 +24,28 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+// Cookie parser middleware
+app.use((req, res, next) => {
+  const cookies = {};
+  const cookieHeader = req.headers.cookie;
+  if (cookieHeader) {
+    cookieHeader.split(';').forEach(cookie => {
+      const parts = cookie.split('=');
+      cookies[parts[0].trim()] = parts[1];
+    });
+  }
+  req.cookies = cookies;
+  next();
+});
+
 // Session middleware
 app.use(session({
   secret: process.env.SESSION_SECRET?.trim() || 'mamo-blog-secret-key-2024',
-  resave: false,
-  saveUninitialized: false,
+  resave: true,
+  saveUninitialized: true,
   cookie: { 
     maxAge: 24 * 60 * 60 * 1000,
-    secure: process.env.NODE_ENV === 'production',
+    secure: false,
     httpOnly: true,
     sameSite: 'lax'
   }
@@ -54,10 +75,15 @@ const connectDB = async () => {
 
   try {
     // Use MongoDB Atlas connection string from environment variable
-    const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mamoBlog';
+    const mongoURI = process.env.MONGODB_URI;
     
-    if (!mongoURI || mongoURI === 'mongodb://127.0.0.1:27017/mamoBlog') {
+    if (!mongoURI) {
       console.error('MONGODB_URI environment variable is not set!');
+      console.log('Please check your .env file');
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('Continuing without database connection for development...');
+        return;
+      }
       throw new Error('MongoDB connection string not configured');
     }
     
@@ -73,13 +99,18 @@ const connectDB = async () => {
   } catch (err) {
     console.error('MongoDB Connection Error:', err.message);
     isConnected = false;
-    throw err;
+    
+    if (process.env.NODE_ENV === 'production') {
+      throw err;
+    } else {
+      console.log('Continuing without database connection for development...');
+    }
   }
 };
 
 // Connect to MongoDB for non-serverless environments
 if (process.env.NODE_ENV !== 'production') {
-  connectDB();
+  connectDB().catch(err => console.error('Initial DB connection failed:', err.message));
 }
 
 // Admin credentials (in production, use environment variables and hashed passwords)
@@ -88,9 +119,14 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD?.trim() || 'admin@123';
 
 // Authentication middleware
 const isAuthenticated = (req, res, next) => {
+  console.log('Auth check - Session:', req.session);
+  console.log('Auth check - isAdmin:', req.session?.isAdmin);
+  
   if (req.session && req.session.isAdmin) {
     return next();
   }
+  
+  console.log('Not authenticated, redirecting to login');
   res.redirect('/admin/login');
 };
 

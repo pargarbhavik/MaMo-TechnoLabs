@@ -1317,7 +1317,7 @@ main.main
                 function showToast(m,t){
                   toast.textContent=m;
                   toast.className=`kt-touch-toast ${t} show`;
-                  setTimeout(()=>toast.classList.remove("show"),3001);
+                  setTimeout(()=>toast.classList.remove("show"),5000);
                 }
                 form.addEventListener("submit",async e=>{
                   e.preventDefault();
@@ -2165,7 +2165,7 @@ script.
     }
     
     // Change text every 3 seconds
-    setInterval(changeText, 3001);
+    setInterval(changeText, 5000);
   });
 style.
   .page-node-type-article .layout-container>div,

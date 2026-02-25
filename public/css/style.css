@@ -621,18 +621,18 @@ body[data-aos-delay='2600'] [data-aos].aos-animate {
     transition-delay: 2.6s
 }
 
-[data-aos][data-aos][data-aos-duration='3001'],
-body[data-aos-duration='3001'] [data-aos] {
+[data-aos][data-aos][data-aos-duration='5000'],
+body[data-aos-duration='5000'] [data-aos] {
     transition-duration: 3s
 }
 
-[data-aos][data-aos][data-aos-delay='3001'],
-body[data-aos-delay='3001'] [data-aos] {
+[data-aos][data-aos][data-aos-delay='5000'],
+body[data-aos-delay='5000'] [data-aos] {
     transition-delay: 0
 }
 
-[data-aos][data-aos][data-aos-delay='3001'].aos-animate,
-body[data-aos-delay='3001'] [data-aos].aos-animate {
+[data-aos][data-aos][data-aos-delay='5000'].aos-animate,
+body[data-aos-delay='5000'] [data-aos].aos-animate {
     transition-delay: 3s
 }
 
