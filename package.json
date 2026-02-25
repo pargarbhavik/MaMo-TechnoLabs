@@ -1,0 +1,44 @@
+{
+  "name": "express-pug-website",
+  "version": "1.0.0",
+  "description": "Static website converted to Express + Pug",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "purge-css": "purgecss --config purgecss.config.js",
+    "cleanup-css": "node cleanup-unused-css.js",
+    "find-unused": "node find-unused-files.js",
+    "remove-unused": "node remove-unused-files.js",
+    "analyze": "node analyze-project.js"
+  },
+  "keywords": [
+    "express",
+    "pug",
+    "website"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.18.0",
+    "mongodb": "4.1",
+    "mongoose": "^9.2.1",
+    "multer": "^2.0.2",
+    "pug": "^3.0.2",
+    "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "purgecss": "^8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevDevansh12/MaMo-TechnoLabs-Test.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DevDevansh12/MaMo-TechnoLabs-Test/issues"
+  },
+  "homepage": "https://github.com/DevDevansh12/MaMo-TechnoLabs-Test#readme"
+}
